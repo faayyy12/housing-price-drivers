@@ -1,0 +1,35 @@
+name: Wake Streamlit app
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Every 8 hours, off the busiest minute of the hour. Cron uses UTC.
+    - cron: '23 */8 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: streamlit-wake
+  cancel-in-progress: false
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install browser automation
+        run: |
+          python -m pip install -r streamlit_wake/requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Visit app and wake it if necessary
+        env:
+          STREAMLIT_URL: ${{ vars.STREAMLIT_URL }}
+          APP_EXPECTED_TEXT: ${{ vars.APP_EXPECTED_TEXT }}
+        run: python streamlit_wake/wake_app.py

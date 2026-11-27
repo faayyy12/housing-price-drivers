@@ -5,7 +5,7 @@ using public Taiwan Ministry of the Interior (MOI) sale records. SQL, OLS
 regression and LightGBM examine how recorded property characteristics relate
 to **price per ping** (坪, about 3.3 m²).
 
-**[Explore the live dashboard](https://housing-price-drivers-elkgtgrynzsmuiyvzuavq9.streamlit.app/)**
+**[Explore the live dashboard](https://taipei-housing-analytics.streamlit.app/)**
 
 ## Key findings
 

@@ -1,7 +1,7 @@
 # Streamlit Community Cloud: fixed-snapshot dashboard
 
 The snapshot dashboard is hosted at the owner's supplied
-[live app URL](https://housing-price-drivers-elkgtgrynzsmuiyvzuavq9.streamlit.app/).
+[live app URL](https://taipei-housing-analytics.streamlit.app/).
 Use the settings below for deployment or redeployment. A successful local test
 or Git push alone does not establish that the hosted app has rebuilt successfully.
 
